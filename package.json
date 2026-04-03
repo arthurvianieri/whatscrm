@@ -1,22 +1,22 @@
 {
-  "name": "whatscrm",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "concurrently \"node server/index.js\" \"vite client --port 5173\"",
-    "build": "vite build --root client",
-    "start": "node server/index.js"
-  },
-  "dependencies": {
-    "express": "^4.18.2",
-    "@supabase/supabase-js": "^2.39.0",
-    "axios": "^1.6.0",
-    "dotenv": "^16.0.0",
-    "cors": "^2.8.5"
-  },
-  "devDependencies": {
-    "vite": "^5.0.0",
-    "@vitejs/plugin-react": "^4.0.0",
-    "concurrently": "^8.0.0"
-  }
+    "name": "whatscrm",
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+          "dev": "concurrently \"node server/index.js\" \"vite client --port 5173\"",
+          "build": "vite build client",
+          "start": "node server/index.js"
+    },
+    "dependencies": {
+          "express": "^4.18.2",
+          "@supabase/supabase-js": "^2.39.0",
+          "axios": "^1.6.0",
+          "dotenv": "^16.0.0",
+          "cors": "^2.8.5"
+    },
+    "devDependencies": {
+          "vite": "^5.0.0",
+          "@vitejs/plugin-react": "^4.0.0",
+          "concurrently": "^8.0.0"
+    }
 }
