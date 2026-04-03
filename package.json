@@ -3,8 +3,9 @@
     "version": "1.0.0",
     "type": "module",
     "scripts": {
-          "dev": "concurrently \"node server/index.js\" \"vite client --port 5173\"",
-          "build": "vite build client",
+          "postinstall": "cd client && npm install",
+          "dev": "concurrently \"node server/index.js\" \"cd client && npm run dev\"",
+          "build": "cd client && npm run build",
           "start": "node server/index.js"
     },
     "dependencies": {
