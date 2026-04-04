@@ -10,18 +10,22 @@ router.post('/', async (req, res) => {
   try {
     const { event, data } = req.body;
 
-    if (event !== 'messages.upsert') return res.sendStatus(200);
-    if (!data || data.key?.fromMe === true) return res.sendStatus(200);
+    if (event !== 'messages.upsert' && event !== 'MESSAGES_UPSERT') return res.sendStatus(200);
+    
+    // Evolution API V1 sends payload inside data directly, V2 sends inside data.message
+    const msgData = data?.message?.key ? data.message : data;
+    
+    if (!msgData || msgData.key?.fromMe === true) return res.sendStatus(200);
 
-    const remoteJid = data.key?.remoteJid || '';
+    const remoteJid = msgData.key?.remoteJid || '';
     const phone = remoteJid.replace('@s.whatsapp.net', '');
     const text =
-      data.message?.conversation ||
-      data.message?.extendedTextMessage?.text ||
+      msgData.message?.conversation ||
+      msgData.message?.extendedTextMessage?.text ||
       '[media]';
-    const name = data.pushName || phone;
+    const name = msgData.pushName || data?.sender?.pushName || data?.pushName || phone;
 
-    if (!phone || phone.includes('@')) return res.sendStatus(200);
+    if (!phone || phone.includes('@') || phone === 'status') return res.sendStatus(200);
 
     const supabase = getSupabase();
 
